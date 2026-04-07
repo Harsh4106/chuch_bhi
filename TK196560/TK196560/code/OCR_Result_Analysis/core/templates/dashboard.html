@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - OCR Result Analysis{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Dashboard Cards */
+    .dashboard-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        background: #4b6cb7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+    
+    .card-icon i {
+        color: white;
+        font-size: 20px;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+        color: #2c3e50;
+    }
+    
+    .card-content {
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    .card-stats {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #4b6cb7;
+        margin: 15px 0;
+    }
+    
+    .card-actions {
+        margin-top: 20px;
+    }
+    
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #4b6cb7;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn:hover {
+        background: #3a5999;
+        transform: translateY(-2px);
+    }
+    
+    /* Recent Activity */
+    .section-title {
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #4b6cb7;
+    }
+    
+    .activity-list {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .activity-item {
+        display: flex;
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        align-items: center;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        background: #f0f5ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+    }
+    
+    .activity-icon i {
+        color: #4b6cb7;
+        font-size: 16px;
+    }
+    
+    .activity-content {
+        flex: 1;
+    }
+    
+    .activity-title {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .activity-desc {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    .activity-time {
+        color: #999;
+        font-size: 0.85rem;
+    }
+    
+    /* Responsive Design for Dashboard */
+    @media (max-width: 768px) {
+        .dashboard-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block header %}
+<h1>Welcome to Your Dashboard</h1>
+<p>Manage student data, process mark sheets with OCR, and generate comprehensive reports</p>
+{% endblock %}
+
+{% block content %}
+<!-- Dashboard Cards -->
+<div class="dashboard-cards">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-upload"></i>
+            </div>
+            <h3 class="card-title">Upload Documents</h3>
+        </div>
+        <div class="card-content">
+            <p>Upload scanned mark sheets in various formats for OCR processing.</p>
+            <div class="card-stats">128</div>
+            <p>Documents processed this month</p>
+        </div>
+        <div class="card-actions">
+            <a href="#" class="btn">Upload Now</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <h3 class="card-title">Process Results</h3>
+        </div>
+        <div class="card-content">
+            <p>Extract data from mark sheets using advanced OCR technology.</p>
+            <div class="card-stats">94%</div>
+            <p>Average accuracy rate</p>
+        </div>
+        <div class="card-actions">
+            <a href="#" class="btn">Process Now</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3 class="card-title">Generate Reports</h3>
+        </div>
+        <div class="card-content">
+            <p>Create comprehensive Excel reports with analyzed student data.</p>
+            <div class="card-stats">42</div>
+            <p>Reports generated this month</p>
+        </div>
+        <div class="card-actions">
+            <a href="#" class="btn">Generate Report</a>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity Section -->
+<h2 class="section-title">Recent Activity</h2>
+<div class="activity-list">
+    <div class="activity-item">
+        <div class="activity-icon">
+            <i class="fas fa-file-upload"></i>
+        </div>
+        <div class="activity-content">
+            <div class="activity-title">Uploaded Mark Sheets</div>
+            <div class="activity-desc">10 CBSE Class 12 mark sheets</div>
+        </div>
+        <div class="activity-time">2 hours ago</div>
+    </div>
+    
+    <div class="activity-item">
+        <div class="activity-icon">
+            <i class="fas fa-cogs"></i>
+        </div>
+        <div class="activity-content">
+            <div class="activity-title">OCR Processing Completed</div>
+            <div class="activity-desc">Processed 10 documents with 96% accuracy</div>
+        </div>
+        <div class="activity-time">1 hour ago</div>
+    </div>
+    
+    <div class="activity-item">
+        <div class="activity-icon">
+            <i class="fas fa-file-excel"></i>
+        </div>
+        <div class="activity-content">
+            <div class="activity-title">Report Generated</div>
+            <div class="activity-desc">Class 12 Science Stream Performance Analysis</div>
+        </div>
+        <div class="activity-time">45 minutes ago</div>
+    </div>
+    
+    <div class="activity-item">
+        <div class="activity-icon">
+            <i class="fas fa-download"></i>
+        </div>
+        <div class="activity-content">
+            <div class="activity-title">Report Downloaded</div>
+            <div class="activity-desc">By admin@school.edu</div>
+        </div>
+        <div class="activity-time">30 minutes ago</div>
+    </div>
+</div>
+{% endblock %}

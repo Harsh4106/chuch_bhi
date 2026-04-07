@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OCR Result Analysis{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: #fff;
+            padding: 20px 40px;
+            min-height: 70px;
+        }
+
+        .navbar .logo {
+            font-size: 26px;  
+            font-weight: bold;
+            color: #ffd369;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logo i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar ul li {
+            display: inline-block;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+        .navbar ul li a:hover,
+        .navbar ul li a.active {
+            color: #08d9d6;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Page Header */
+        .page-header {
+            /* background: linear-gradient(90deg, rgb(116, 146, 216) 0%, rgb(95, 127, 190) 100%);*/
+            color: block;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Main Content */
+        .content {
+            padding: 30px;
+            flex: 1;
+            min-height: 70vh;
+            color: #222;
+            background: #f9f9f9;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <h2 class="logo"><i class="fas fa-file-alt"></i> OCR Analysis</h2>
+        </div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" class="{% if request.resolver_match.url_name == 'add_student_data' %}active{% endif %}"><i class="fas fa-plus-circle"></i> Add Data</a></li>
+                <li><a href="#" class="{% if request.resolver_match.url_name == 'ocr_upload' %}active{% endif %}"><i class="fas fa-cloud-upload-alt"></i></i> OCR upload image</a></li>
+                <li><a href="#"class="{% if request.resolver_match.url_name == 'generate_excel' %}active{% endif %}"><i class="fas fa-file-excel"></i> Generate Excel</a></li>
+                <li><a href="#" class="{% if request.resolver_match.url_name == 'view_history' %}active{% endif %}"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        {% block header %}
+        <h1>Welcome to OCR Result Analysis</h1>
+        <p>Manage student data, process mark sheets with OCR, and generate comprehensive reports</p>
+        {% endblock %}
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        {% block content %}
+        <!-- Default content will be overridden by child templates -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        {% block footer %}
+        <p>&copy; {{ now|date:"Y" }} OCR Result Analysis. All rights reserved.</p>
+        {% endblock %}
+    </footer>
+
+    {% block extra_scripts %}
+    {% endblock %}
+</body>
+</html>

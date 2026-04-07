@@ -1,0 +1,6 @@
+Django
+pillow
+pytesseract
+pdf2image
+opencv-python
+pillow 
